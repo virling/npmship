@@ -1,0 +1,9 @@
+{
+  "source": ".",
+  "repos": ["../memory", "../ccdoctor", "../ciwhy", "../subagents", "../reposync", "../commitcheck", "../rulecheck"],
+  "files": [".github/workflows/test.yml", ".github/workflows/release.yml", ".github/workflows/ciwhy.yml", ".github/dependabot.yml"],
+  "ignore": {
+    "../memory": [".github/workflows/release.yml"],
+    "../ciwhy": [".github/workflows/release.yml"]
+  }
+}
