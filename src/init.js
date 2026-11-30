@@ -16,14 +16,10 @@ permissions:
 
 jobs:
   test:
-    runs-on: \${{ matrix.os }}
+    runs-on: ubuntu-latest
     strategy:
       matrix:
-        os: [ubuntu-latest]
         node: [${nodes.join(", ")}]
-        include:
-          - os: macos-latest
-            node: ${nodes.at(-1)}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0

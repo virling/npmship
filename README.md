@@ -62,7 +62,7 @@ Each remaining subject becomes a bullet, unchanged, grouped by its first word:
 
 `npmship init` prints what it would add to a new package, and `npmship init --write` creates it. Existing files are kept.
 
-- `.github/workflows/test.yml`: `npm test` on Ubuntu for Node 20, 22 and 24 (versions below `engines.node` are left out), and on macOS for the newest of them only, since GitHub often has no macOS runner free.
+- `.github/workflows/test.yml`: `npm test` on Ubuntu for Node 20, 22 and 24 (versions below `engines.node` are left out).
 - `.github/workflows/release.yml`: on a `vX.Y.Z` tag, checks the tag matches `package.json`, runs the tests, publishes to npm with provenance, and creates the GitHub release from CHANGELOG.md. When the package has an `action.yml`, it also moves the major tag (`v1`) to the latest release.
 - `CHANGELOG.md` with an empty `[Unreleased]` section.
 
