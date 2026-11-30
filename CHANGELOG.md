@@ -4,6 +4,11 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Changed
+
+- `npmship init` writes a test workflow that runs on Ubuntu only, for each supported Node version.
+- Clearer npm description and search keywords.
+
 ## [0.3.3] - 2026-11-30
 
 ### Fixed
