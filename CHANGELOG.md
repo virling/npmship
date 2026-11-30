@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.3.4] - 2026-12-01
+
 ### Changed
 
 - `npmship init` writes a test workflow that runs on Ubuntu only, for each supported Node version.
@@ -65,7 +67,8 @@ All notable changes to this project are documented here. The format follows [Kee
 - `npmship <patch|minor|major|X.Y.Z>`: dry-run release plan by default; `--yes` runs preflight, moves the CHANGELOG Unreleased section, runs `npm version`, commits and tags; `--push` pushes and verifies.
 - `npmship verify [X.Y.Z] [--wait]`: checks the tag's GitHub Actions run, the npm registry, `latest`, provenance, the GitHub release and the published file list.
 
-[Unreleased]: https://github.com/virling/npmship/compare/v0.3.3...HEAD
+[Unreleased]: https://github.com/virling/npmship/compare/v0.3.4...HEAD
+[0.3.4]: https://github.com/virling/npmship/compare/v0.3.3...v0.3.4
 [0.3.3]: https://github.com/virling/npmship/compare/v0.3.2...v0.3.3
 [0.3.2]: https://github.com/virling/npmship/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/virling/npmship/compare/v0.3.0...v0.3.1

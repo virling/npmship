@@ -1,6 +1,6 @@
 {
   "name": "@virling/npmship",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "npm release CLI: version, changelog and tag, then verify the release landed with provenance",
   "type": "module",
   "bin": {
