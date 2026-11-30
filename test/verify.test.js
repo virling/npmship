@@ -112,3 +112,16 @@ test("a version that is not latest warns", async () => {
   assert.equal(result.checks[2].status, "warn");
   assert.ok(result.ok);
 });
+
+test("a later run of the same workflow replaces a failed one", async () => {
+  const { dir } = repo();
+  const deps = good();
+  deps.gh["run list"] = [
+    { ...run, conclusion: "failure", createdAt: "2026-11-30T17:04:40Z" },
+    { ...run, url: "https://github.com/acme/widget/actions/runs/2", createdAt: "2026-11-30T17:20:00Z" },
+    { ...run, workflowName: "ciwhy", conclusion: "skipped", createdAt: "2026-11-30T17:05:00Z" },
+  ];
+  const result = await verify({ cwd: dir }, fakeDeps(deps));
+  assert.equal(status(result).ci, "ok");
+  assert.match(result.checks[0].detail, /runs\/2/);
+});

@@ -69,13 +69,15 @@ export async function verify({ cwd, version, wait = false, timeout = 30 * 60e3, 
   const checks = [];
 
   checks.push(await guard("ci", () => poll(async () => {
-    const runs = JSON.parse(deps.run("gh", ["run", "list", "--branch", tag, "--json", "status,conclusion,workflowName,url"], cwd));
+    const sha = deps.run("git", ["rev-list", "-n", "1", tag], cwd);
+    const all = JSON.parse(deps.run("gh", ["run", "list", "--commit", sha, "--json", "status,conclusion,workflowName,url,createdAt"], cwd));
+    const runs = [...new Map(all.sort((a, b) => (a.createdAt || "").localeCompare(b.createdAt || "")).map((r) => [r.workflowName, r])).values()];
     if (!runs.length) return { status: "pending", detail: `no GitHub Actions run for ${tag} yet` };
     const open = runs.find((r) => r.status !== "completed");
     if (open) return { status: "pending", detail: `${open.workflowName} is ${open.status}: ${open.url}` };
-    const bad = runs.find((r) => r.conclusion !== "success");
+    const bad = runs.find((r) => !["success", "skipped", "neutral"].includes(r.conclusion));
     if (bad) return { status: "fail", detail: `${bad.workflowName} ${bad.conclusion}: ${bad.url}` };
-    return { status: "ok", detail: runs.map((r) => `${r.workflowName} succeeded: ${r.url}`).join(", ") };
+    return { status: "ok", detail: runs.filter((r) => r.conclusion === "success").map((r) => `${r.workflowName} succeeded: ${r.url}`).join(", ") };
   }, opts, deps)));
 
   let doc;
