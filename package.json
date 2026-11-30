@@ -1,7 +1,7 @@
 {
   "name": "@virling/npmship",
   "version": "0.3.3",
-  "description": "Release an npm package from git and verify it actually landed",
+  "description": "npm release CLI: version, changelog and tag, then verify the release landed with provenance",
   "type": "module",
   "bin": {
     "npmship": "bin/npmship.js"
@@ -19,7 +19,11 @@
     "publish",
     "changelog",
     "provenance",
-    "github-actions"
+    "github-actions",
+    "npm-release",
+    "trusted-publishing",
+    "semver",
+    "cli"
   ],
   "repository": {
     "type": "git",
