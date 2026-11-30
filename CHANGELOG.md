@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Fixed
+
+- `verify` finds CI runs by the tag's commit and uses each workflow's latest run, so a manual rerun of the release counts and skipped workflows do not fail the check.
+
 ## [0.3.2] - 2026-11-28
 
 ### Changed
